@@ -1,0 +1,95 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{hyperref}
+
+\title{LA City Sidewalk Assessment\\Design Specification}
+\author{CS3338 -- Software Engineering}
+\date{Fall 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Purpose and status}
+This specification breaks down the proposed user-facing pages, data, and supporting
+services for the six-month LA City Sidewalk Assessment project. It describes a
+planned system, not an implemented application. The project handout requires a
+design specification that covers every page, part, and tool. The current repository
+contains planning documents only; the architecture owner has not yet committed
+an SDD or workflow diagram to this repository. Service and technology choices
+must be reconciled with that SDD before implementation.
+
+\section{Users and access}
+The planned users are sidewalk inspectors, city reviewers, administrators, and
+maintenance personnel. Authentication and authorization are planned requirements.
+Inspectors should create assessments; reviewers should inspect and prioritize
+records; administrators should manage access; maintenance personnel should use
+approved reports. The SRS must define the final role permissions and retention
+rules. Public submission is future work and is outside the initial workflow.
+
+\section{Page and component breakdown}
+\begin{longtable}{|p{0.19\textwidth}|p{0.37\textwidth}|p{0.34\textwidth}|}
+\hline
+\textbf{Planned page} & \textbf{Purpose and parts} & \textbf{Inputs and outputs} \\\hline
+Sign-in & Authorized staff entry; credential form, error feedback, and session exit. & Credentials in; authenticated session or error out. Final identity provider is undecided. \\\hline
+Assessment dashboard & Summary of inspections and navigation to create, search, and reporting views. & Authorized record summaries and status counts out. \\\hline
+New assessment & Location, GPS coordinates, measurements, condition notes, and photo upload controls. & Validated assessment record and image reference out. Required fields and units need SRS confirmation. \\\hline
+Assessment detail & Photo, location, measurements, condition, hazard category, and review state. & Selected record in; review decision and audit event out, subject to role permissions. \\\hline
+Search and map & Search box, condition and hazard filters, list or map, and selected location. & Filter criteria in; matching records and coordinates out. Map provider is undecided. \\\hline
+Reports & Filters, preview, and download control for city staff. & Selected criteria in; export of authorized assessments out. Export format needs SRS confirmation. \\\hline
+Administration & Staff access and project settings, if required by the SRS. & Role changes and configuration in; audit trail out. Exact scope is undecided. \\\hline
+\end{longtable}
+
+\section{Data design}
+Each planned assessment needs an identifier, location description, latitude and
+longitude, measurement values with units, condition notes, hazard classification,
+status, creation and update times, and the staff member responsible for each
+change. Each photograph needs an assessment reference, storage key, content type,
+and upload time. Access changes and review decisions should be auditable. The SDD
+must define the final schema, photo storage location, backup policy, and retention
+period. Coordinate validation should reject values outside valid latitude and
+longitude ranges. File upload validation should limit size and accepted media
+types; final limits remain an SRS decision.
+
+\section{Planned workflow and service responsibilities}
+An inspector signs in, enters an assessment, uploads photographs, and saves it.
+The application validates the submission and stores assessment metadata and
+photo references. A reviewer searches or maps records, examines details, assigns
+a hazard classification or priority, and generates a report. The planned web
+interface, application service, persistent record store, and photo store are
+logical responsibilities; they do not imply that separate deployable services
+or a particular technology have been approved. The architecture owner's SDD
+must decide those boundaries and the network/data flow before implementation.
+
+\section{Dependencies and decisions}
+The proposed runtime dependencies are documented in
+\texttt{Docker/DEPENDENCIES.md}. All application frameworks, database products,
+image storage products, and map providers remain subject to the SDD. Docker
+Compose is for describing a planned local deployment. LaTeX is used to author
+this specification. Jira, GitHub, and TestRail support project management,
+version control, and testing respectively; they are not application services.
+
+\section{Verification plan}
+Once code exists, the team should verify assessment creation, photo upload,
+coordinate validation, authorized search, role restrictions, report generation,
+and persistence after service restart. Compose configuration validation and
+LaTeX compilation verify only the configuration and document syntax. They do
+not prove that the planned application works.
+
+\section{Open architecture decisions}
+The architecture owner must confirm the SDD and workflow diagram, including
+frontend and backend framework, service boundaries, database, photo storage,
+authentication, map provider, report format, networking, and data retention.
+The Docker images and application dependencies should be finalized from those
+decisions. The SRS owner must confirm fields, permissions, and acceptance criteria.
+
+\section{References}
+\begin{itemize}
+  \item CS3338 Final Project handout, supplied with this repository workspace.
+  \item Repository \texttt{README.md}, \texttt{Documentation/User\_Manual.tex},
+  and \texttt{Documentation/Snapshot\_Objectives.tex}.
+\end{itemize}
+\end{document}

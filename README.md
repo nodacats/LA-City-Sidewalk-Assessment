@@ -70,6 +70,15 @@ the Code button and selecting Download ZIP.
 This project focuses on software engineering
 planning, documentation, architecture, and testing.
 
+## Proposed technical artifacts
+
+- [Docker Compose proposal](Docker/docker-compose.yml) describes candidate services
+  and persistent data under a `planned` profile. It is not a runnable application.
+- [Dependency proposal](Docker/DEPENDENCIES.md) records candidate images and the
+  architecture decisions that the SDD owner must confirm.
+- [Design specification](Documentation/Design_Specification.tex) breaks down the
+  planned pages, data, workflows, and verification scope required by the handout.
+
 ## Project Links
 
 - Jira: To be added

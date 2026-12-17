@@ -1,0 +1,63 @@
+# PROPOSAL ONLY. The architecture owner has not committed an SDD or approved this stack.
+# Every service is behind the planned profile. The web/API commands deliberately fail
+# until application images and startup commands are supplied.
+name: la-sidewalk-assessment
+
+services:
+  web:
+    profiles: [planned]
+    image: nginx:stable-alpine
+    command: ["sh", "-c", "echo 'Planned web service: no frontend has been built' >&2; exit 1"]
+    depends_on:
+      api:
+        condition: service_started
+    ports:
+      - "127.0.0.1:8080:80"
+    networks: [web]
+
+  api:
+    profiles: [planned]
+    image: node:24-alpine
+    command: ["sh", "-c", "echo 'Planned API service: no backend has been built' >&2; exit 1"]
+    environment:
+      NODE_ENV: development
+      PORT: "3000"
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: ${POSTGRES_DB:-sidewalk_assessment}
+      DB_USER: ${POSTGRES_USER:-sidewalk_app}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD for configuration validation}
+      PHOTO_DIR: /data/photos
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - photos:/data/photos
+    networks: [web, data]
+
+  db:
+    profiles: [planned]
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sidewalk_assessment}
+      POSTGRES_USER: ${POSTGRES_USER:-sidewalk_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD for configuration validation}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks: [data]
+
+networks:
+  web: {}
+  data:
+    internal: true
+
+volumes:
+  postgres_data: {}
+  photos: {}
