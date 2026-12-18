@@ -1,0 +1,73 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\title{LA City Sidewalk Assessment\\Design Specification}
+\author{CS3338 - Software Engineering\\Group 6\\Krish Ahir}
+\date{Fall 2026}
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+\section{Purpose and Scope}
+The proposed system helps City of Los Angeles personnel decide which sidewalks need inspection or repair. Each assessment connects a location to the photographs, measurements and conditions recorded during one visit. A second visit creates a new record so staff can compare changes over time.
+
+This specification describes planned behavior. The field names, routes and hazard levels below are proposals for implementation. Automated image recognition, public reporting, real-time monitoring and integration with city maintenance systems remain future work.
+
+\section{User Interface}
+\subsection{Sign-in and Dashboard}
+City administrators, public works employees, sidewalk inspectors and maintenance personnel sign in with authorized accounts. The dashboard provides access to assessment entry, location search and reports according to the user's permissions. A failed sign-in keeps the user on the sign-in screen and displays a general error message.
+
+\subsection{Adding an Assessment}
+The inspector selects Add Assessment, enters a street address or intersection and supplies latitude and longitude. React Leaflet places a marker on the map so the inspector can check the location before saving. The form also accepts sidewalk photographs, a measurement type, a value with its unit and a description of the condition.
+
+For example, an inspector might record a raised edge between two panels, enter the vertical difference in millimeters and attach a close-up photograph. Saving returns an assessment ID. If the coordinates are invalid, the form marks the affected field and keeps the other entries available for correction.
+
+\subsection{Review and Reports}
+Staff search by location and filter by condition or hazard level. The map and results list use the same records. Selecting a marker or list entry opens the inspection date, location, photographs, measurements and condition. Text labels identify hazards even when a user cannot distinguish marker colors.
+
+The Reports screen lets staff select criteria, preview matching records and download a CSV file. If no records match, the screen shows an empty result and offers a way to clear the filters.
+\newpage
+\section{Application Design}
+\subsection{Frontend and Backend}
+The \texttt{frontend} service runs Vite on Node.js 22 at port 5173. React manages form values, search criteria and the selected assessment. React DOM renders the screens. React Leaflet connects the map to Leaflet and updates the markers when the results change.
+
+The browser uses \texttt{VITE\_API\_URL} to reach the Express API at \url{http://localhost:3000/api}. The \texttt{backend} service runs Node.js 22. Express checks authorization and validates requests before using \texttt{pg} to query PostgreSQL. The following routes are relative to the API address.
+
+\begin{description}
+\item[POST /login] Verify credentials and return a signed token for an authorized account.
+\item[POST /assessments] Process form fields and photographs with \texttt{multer}. Save the assessment and its evidence in one transaction. Roll back the transaction if any insert fails.
+\item[GET /assessments] Combine location, condition and hazard filters. Return matching IDs, coordinates and summary fields.
+\item[GET /assessments/:id] Retrieve one assessment and its supporting evidence for authorized review.
+\item[PATCH /assessments/:id] Allow authorized staff to record the hazard level and reason for the decision.
+\item[GET /reports.csv] Apply the same filters as the dashboard and use \texttt{csv-stringify} to export one row per assessment.
+\end{description}
+
+\subsection{Database and Docker Services}
+The backend connects to the \texttt{database} service on internal port 5432. PostgreSQL 16 Alpine stores records in the \texttt{sidewalk\_assessment} database. The \texttt{sidewalk\_data} volume preserves records across container restarts. Docker Compose waits for the database health check before starting the backend.
+
+The development configuration expects \texttt{frontend} and \texttt{backend} source folders with package manifests and lockfiles for \texttt{npm ci}. Running the application also requires local secrets. The project currently documents the planned environment.
+\newpage
+\section{Data and Hazard Classification}
+\begin{description}
+\item[Users] Store a unique user ID, login name, password hash and access permissions.
+\item[Assessments] Store a unique assessment ID, inspector ID linked to Users, visit time, location text, latitude, longitude, condition, hazard level and review reason.
+\item[Measurements] Link each reading to an assessment ID and store its type, numeric value and unit. One visit can include several readings.
+\item[Photographs] Link each image to an assessment ID. Store its media type and image content using PostgreSQL \texttt{BYTEA}.
+\end{description}
+
+A condition describes what the inspector observed. A hazard level describes how it affects passage. New records remain unclassified until review. A proposed scale uses Low for little visible impact, Medium for difficult passage and High for an apparent blockage or urgent concern. These labels support planning and do not establish city safety standards.
+
+For example, staff can filter for raised edges rated High. The CSV includes the assessment ID, date, location, coordinates, condition and hazard level. Comparing IDs with the dashboard confirms that multiple photographs have not created duplicate rows.
+\section{Access and Validation}
+The backend uses \texttt{bcrypt} to verify passwords and \texttt{jsonwebtoken} to sign and verify tokens. It checks permissions on each protected request, including image access and exports. The \texttt{cors} configuration allows the development origin \url{http://localhost:5173}. Keep \texttt{JWT\_SECRET} and \texttt{POSTGRES\_PASSWORD} in local environment variables.
+
+Validate latitude from $-90$ to $90$ and longitude from $-180$ to $180$. Check measurement units and numeric values, verify image content and size before storage, and use parameterized queries. Avoid recording unnecessary personal details.
+\section{Snapshot Verification Plan}
+\textbf{1 (Months 1--2).} Review the screens, data relationships and Docker services against the requirements and architecture.
+
+\textbf{2 (Month 3).} Save and reopen a visit. Check the map pin, photographs and measurements. Test an invalid coordinate in TestRail.
+
+\textbf{3 (Months 4--5).} Check hazard classification, combined filters and matching CSV results. Record defects in Jira.
+
+\textbf{4 (Month 6).} Review access controls, Docker settings and outstanding defects. Reconcile documentation with the final TestRail reports.
+\end{document}
