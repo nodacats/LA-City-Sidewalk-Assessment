@@ -1,0 +1,155 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\title{LA City Sidewalk Assessment\\
+Software Dependencies and Docker Configuration}
+\author{CS3338 - Software Engineering\\Group 6}
+\date{Fall 2026}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+This document describes the proposed software
+dependencies and Docker configuration for the
+LA City Sidewalk Assessment System.
+
+The system is designed to collect and organize
+sidewalk photographs, GPS coordinates, measurements,
+and hazard information for city personnel.
+
+\section{Frontend Dependencies}
+
+The frontend provides the user interface for
+sidewalk inspections, maps, dashboards, and reports.
+
+\begin{itemize}
+    \item React: Provides the main user interface.
+    \item React DOM: Renders React components in the browser.
+    \item Vite: Provides development and build tools.
+    \item Leaflet: Displays GPS locations on interactive maps.
+    \item React Leaflet: Integrates Leaflet maps with React.
+\end{itemize}
+
+\section{Backend Dependencies}
+
+The backend processes user requests, manages
+authentication, and communicates with the database.
+
+\begin{itemize}
+    \item Node.js 22: Provides the backend runtime.
+    \item Express.js: Handles API requests and routing.
+    \item pg: Connects the backend to PostgreSQL.
+    \item cors: Manages cross-origin requests.
+    \item jsonwebtoken: Creates and verifies authentication tokens.
+    \item bcrypt: Hashes user passwords.
+    \item multer: Processes photograph uploads.
+    \item csv-stringify: Generates downloadable CSV reports.
+\end{itemize}
+
+\section{Database}
+
+PostgreSQL 16 is the proposed relational database
+for storing and organizing sidewalk assessment data.
+
+The database will store:
+
+\begin{itemize}
+    \item Authorized user accounts.
+    \item Sidewalk inspection records.
+    \item GPS coordinates and locations.
+    \item Sidewalk photographs.
+    \item Measurements and conditions.
+    \item Hazard classifications.
+\end{itemize}
+
+Photographs may be stored as binary data using
+the PostgreSQL BYTEA data type.
+
+\section{Docker Configuration}
+
+Docker Compose defines three services for the
+proposed development environment.
+
+\subsection{Frontend Service}
+
+The frontend uses the Node.js 22 container image
+and runs the React development environment on
+port 5173.
+
+\subsection{Backend Service}
+
+The backend uses the Node.js 22 container image
+and runs the Express API on port 3000.
+
+The backend communicates with the database through
+the internal Docker network.
+
+\subsection{Database Service}
+
+The database uses the PostgreSQL 16 Alpine image
+and communicates internally on port 5432.
+
+A persistent Docker volume named
+\texttt{sidewalk\_data} preserves database records.
+
+A database health check ensures that PostgreSQL
+is ready before the backend starts.
+
+\section{Security Considerations}
+
+\begin{itemize}
+    \item Database passwords and JWT secrets should
+    be provided through local environment variables.
+    \item Passwords must be hashed before storage.
+    \item Access should be limited to authorized users.
+    \item Photograph uploads should be validated.
+    \item The database should not be directly exposed
+    to external users.
+\end{itemize}
+
+\section{Snapshot Development Plan}
+
+\begin{itemize}
+    \item Snapshot 1: Define the initial architecture,
+    Docker services, and software dependencies.
+
+    \item Snapshot 2: Introduce GPS mapping,
+    photograph uploads, and assessment data storage.
+
+    \item Snapshot 3: Introduce hazard classification,
+    search, filtering, and report generation.
+
+    \item Snapshot 4: Review the Docker configuration,
+    dependencies, security, and final documentation.
+\end{itemize}
+
+\section{Current Limitations}
+
+The Docker configuration represents the proposed
+development environment. Application source code,
+package manifests, and local environment variables
+will be required to run the complete system.
+
+Exact application package versions will be established
+during implementation.
+
+This project focuses on software engineering planning
+and documentation rather than delivering a fully
+functioning application.
+
+\section{Conclusion}
+
+The proposed software dependencies and Docker services
+provide an organized development environment for
+the LA City Sidewalk Assessment System.
+
+The separation of the frontend, backend, and database
+supports maintainability, testing, and future development.
+
+\end{document}
