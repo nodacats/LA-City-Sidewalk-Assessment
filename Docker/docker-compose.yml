@@ -1,0 +1,56 @@
+# LA City Sidewalk Assessment
+# CS3338 - Software Engineering
+# Proposed development environment
+
+services:
+  frontend:
+    image: node:22-bookworm-slim
+    working_dir: /app
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - ../frontend:/app
+    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
+    environment:
+      VITE_API_URL: http://localhost:3000/api
+    depends_on:
+      - backend
+
+  backend:
+    image: node:22-bookworm-slim
+    working_dir: /app
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ../backend:/app
+    command: sh -c "npm ci && npm start"
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      DB_HOST: database
+      DB_PORT: 5432
+      DB_NAME: sidewalk_assessment
+      DB_USER: sidewalk_user
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD locally}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET locally}
+      CORS_ORIGIN: http://localhost:5173
+    depends_on:
+      database:
+        condition: service_healthy
+
+  database:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: sidewalk_assessment
+      POSTGRES_USER: sidewalk_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD locally}
+    volumes:
+      - sidewalk_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sidewalk_user -d sidewalk_assessment"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  sidewalk_data:
