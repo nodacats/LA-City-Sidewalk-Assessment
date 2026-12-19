@@ -1,0 +1,141 @@
+"ID","Title","Assigned To","Automation Type","Created On","Expected Result","Is Automated","Preconditions","Priority","References","Section","Steps","Steps","Steps (Additional Info)","Steps (Expected Result)","Type","Updated On","is_converted"
+"C46","TC-001 Create sidewalk assessment - Verify that a user can create a sidewalk assessment","","None","12/18/2026 11:39 PM","The system validates the information and saves the sidewalk assessment successfully.","No","User has access to the proposed system.
+
+Assessment form is available","High","","Assessment Data Management","Open the sidewalk assessment form.
+
+Enter the sidewalk assessment information.
+
+Enter the required measurements.
+
+Submit the assessment.","","","","Functional","12/19/2026 2:49 AM","1"
+"C47","TC-002 Validate required assessment information - Verify that incomplete sidewalk assessment information is identified.","","None","12/18/2026 11:46 PM","The system identifies the missing required information and prevents invalid submission according to the approved requirements.","No","User has access to the assessment form.","High","","Assessment Data Management","Open the assessment form.
+
+Leave a required field empty.
+
+Attempt to submit the assessment.","","","","Functional","12/19/2026 2:50 AM","1"
+"C48","TC-003 Store sidewalk measurements - Verify that sidewalk measurements are stored with the assessment","","None","12/18/2026 11:51 PM","The submitted measurement information is associated with the correct sidewalk assessment.","No","Assessment form is available.
+
+Valid measurement information is provided.","High","","Assessment Data Management","Open the assessment form.
+
+Enter sidewalk measurement information.
+
+Submit the assessment.
+
+Review the saved assessment.","","","","Functional","12/19/2026 2:51 AM","1"
+"C49","TC-004 — Verify GPS coordinates are associated with a sidewalk assessment","","None","12/18/2026 11:54 PM","The GPS coordinates are correctly associated with the sidewalk assessment.","No","A sidewalk assessment can be created with valid GPS coordinates.","High","","GPS and Location Validation","Open the sidewalk assessment form.
+
+Enter valid GPS coordinates.
+
+Submit the assessment.
+
+Review the saved location information.","","","","Functional","12/19/2026 2:52 AM","1"
+"C50","TC-005 — Verify missing GPS coordinates are identified","","None","12/18/2026 11:54 PM","The system identifies the missing GPS information and handles the assessment according to the approved requirements.","No","The assessment form is available","High","","GPS and Location Validation","Open the sidewalk assessment form.
+
+Leave the GPS coordinates empty.
+
+Submit the assessment.
+
+Review the system response.","","","","Functional","12/19/2026 2:53 AM","1"
+"C51","TC-006 — Verify displayed sidewalk location","","None","12/18/2026 11:55 PM","The displayed sidewalk location corresponds to its stored GPS coordinates.","No","A sidewalk assessment with valid GPS coordinates exists.","Medium","","GPS and Location Validation","Open the sidewalk map.
+
+Locate the saved sidewalk assessment.
+
+Review its displayed location.
+
+Compare the displayed location with the stored coordinates.","","","","Functional","12/19/2026 2:55 AM","1"
+"C52","TC-007: Verify sidewalk hazard classification","","None","12/18/2026 11:58 PM","The selected hazard classification is correctly associated with the sidewalk assessment.","No","The assessment form is available.
+
+Hazard classification options are defined.","High","","Hazard Classification","Open a sidewalk assessment.
+
+Enter information describing a sidewalk hazard.
+
+Select the appropriate hazard classification.
+
+Save the assessment.
+
+Review the saved classification.","","","","Functional","12/19/2026 2:56 AM","1"
+"C53","TC-008: Verify consistency of hazard classifications","","None","12/18/2026 11:58 PM","The hazard classification displayed in the report matches the classification stored in the original assessment.","No","An assessment with an assigned hazard classification exists.","High","","Hazard Classification","Open an existing sidewalk assessment.
+
+Review its hazard classification.
+
+Generate or view the corresponding assessment report.
+
+Compare the classification in the report with the original assessment. ","","","","Functional","12/19/2026 2:57 AM","1"
+"C54","TC-009: Verify missing hazard classification is identified","","None","12/18/2026 11:58 PM","Missing hazard classification information is identified and handled according to the approved requirements.","No","The assessment form is available.","Medium","","Hazard Classification","Open a sidewalk assessment.
+
+Leave the hazard classification unselected.
+
+Attempt to save the assessment.
+
+Review the system response.","","","","Functional","12/19/2026 2:58 AM","1"
+"C55","TC-010: Verify authorized photograph submission","","None","12/19/2026 12:02 AM","The authorized photograph is accepted and associated with the correct sidewalk assessment.","No","The sidewalk assessment form is available.
+
+Photograph authorization has been granted.","High","","Photograph Authorization","Open a sidewalk assessment.
+
+Attach a photograph with the required authorization.
+
+Submit the assessment.
+
+Review the saved assessment.","","","","Functional","12/19/2026 2:59 AM","1"
+"C56","TC-011: Verify unauthorized photograph handling","","None","12/19/2026 12:02 AM","The system handles the unauthorized photograph according to the project's approved photograph authorization policy.","No","The sidewalk assessment form is available.
+
+Photograph authorization has not been granted.","High","","Photograph Authorization","Open a sidewalk assessment.
+
+Attempt to attach a photograph without authorization.
+
+Submit the assessment.
+
+Review the system response.","","","","Functional","12/19/2026 3:00 AM","1"
+"C57","TC-012: Verify sidewalk assessment search","","None","12/19/2026 12:04 AM","The system displays assessments matching the entered search criteria.","No","At least one sidewalk assessment exists.","Medium","","Search, Filtering and Reporting","Open the assessment search feature.
+
+Enter a known sidewalk location or search term.
+
+Submit the search.
+
+Review the results.","","","","Functional","12/19/2026 3:01 AM","1"
+"C58","TC-013: Verify sidewalk assessment filtering","","None","12/19/2026 12:04 AM","Only assessments matching the selected filter are displayed.","No","Multiple sidewalk assessments with different characteristics exist.","Medium","","Search, Filtering and Reporting","Open the assessment listing.
+
+Select an available filter.
+
+Apply the filter.
+
+Review the displayed records.","","","","Functional","12/19/2026 3:02 AM","1"
+"C59","TC-014: Verify assessment report generation","","None","12/19/2026 12:04 AM","The system generates a report containing the selected sidewalk assessment information.","No","At least one sidewalk assessment exists.
+
+Reporting functionality is available.","High","","Search, Filtering and Reporting","Open the reporting feature.
+
+Select the appropriate assessment data.
+
+Generate the report.
+
+Review the generated report.","","","","Functional","12/19/2026 3:03 AM","1"
+"C60","TC-015: Verify report classification consistency","","None","12/19/2026 12:05 AM","The report displays the same hazard classification as the original assessment.","No","Sidewalk assessments with assigned hazard classifications exist.
+
+A corresponding report can be generated.","High","","Search, Filtering and Reporting","Open an existing sidewalk assessment.
+
+Record its hazard classification.
+
+Generate the corresponding report.
+
+Compare the classification in both locations.","","","","Functional","12/19/2026 3:03 AM","1"
+"C61","TC-016: Verify missing slope information is identified","","None","12/19/2026 12:09 AM","The system identifies the missing slope information and flags it for review according to the approved requirements.","No","The sidewalk assessment form is available.","High","","Requirements and Data Validation","Open a sidewalk assessment.
+
+Leave the slope measurement field empty.
+
+Submit the assessment.
+
+Review the system response.","","","","Functional","12/19/2026 3:04 AM","1"
+"C62","TC-017: Verify assessment data completeness","","None","12/19/2026 12:09 AM","Missing or incomplete assessment information is identified appropriately.","No","An existing sidewalk assessment is available.","High","","Requirements and Data Validation","Open an existing sidewalk assessment.
+
+Review its required information.
+
+Identify any missing assessment fields.
+
+Review the system's validation response.","","","","Functional","12/19/2026 3:04 AM","1"
+"C63","TC-018: Verify consistency between project requirements and test documentation","","None","12/19/2026 12:09 AM","Test documentation accurately reflects the established project objectives and approved requirements.","No","The project requirements and test documentation are available.","Medium","","Requirements and Data Validation","Review the documented project objectives.
+
+Review the corresponding test cases.
+
+Compare the test coverage against the project objectives.
+
+Identify any inconsistencies.","","","","Functional","12/19/2026 3:05 AM","1"
