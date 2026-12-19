@@ -54,6 +54,40 @@ The proposed development period is six months.
 - TestRail - Test cases and quality assurance
 - LaTeX - Technical documentation
 
+## TestRail and Quality Assurance
+
+**Contributor:** Abdul Rehman  
+**Course:** CS3338  
+**Group:** 6  
+**Semester:** Fall 2026
+
+TestRail was used to organize and document the quality assurance activities for the LA City Sidewalk Assessment System.
+
+### Testing Deliverables
+
+- 18 proposed functional test cases organized into six testing sections.
+- Baseline Functional Testing – Snapshot 1.
+- Test case organization and documentation.
+- Test execution planning and status tracking.
+- Four generated TestRail reports.
+- Seven supporting screenshots.
+- CSV export of the test case information.
+
+### TestRail Documentation
+
+- [TestRail Documentation (PDF)](Documentation/TestRail_Documentation.pdf)
+- [TestRail Snapshot Report (PDF)](Documentation/TestRail_Snapshot_Report.pdf)
+- [TestRail Documentation (LaTeX)](Documentation/TestRail_Documentation.tex)
+- [TestRail Snapshot Report (LaTeX)](Documentation/TestRail_Snapshot_Report.tex)
+
+### TestRail Evidence
+
+All TestRail screenshots, reports, and the test case CSV export are available in the [TestRail folder](TestRail/).
+
+### Testing Status
+
+The baseline test run contains 18 untested test cases. These represent proposed functional testing scenarios and have not been executed against a functioning application because the project focuses on software engineering planning, documentation, and tool demonstrations.
+
 ## Repository Structure
 
 - Documentation/ - Required LaTeX documents
