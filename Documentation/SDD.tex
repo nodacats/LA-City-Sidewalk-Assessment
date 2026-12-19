@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{graphicx,booktabs,longtable,array,hyperref,enumitem,xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\setlist[itemize]{nosep,leftmargin=1.5em}
+\setlist[enumerate]{nosep,leftmargin=1.5em}
+\title{\textbf{LA City Sidewalk Assessment}\\[0.4em]Software Design Document (SDD)}
+\author{CS3338 -- Software Engineering, Group 6\\System Architecture and Workflow: Chris Paxtor}
+\date{Fall 2026\\\small Proposed System Design -- Not an Implemented Application}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\newpage
+\begin{center}\textbf{Document status:} Proposed design for course project\end{center}
+\tableofcontents
+\newpage
+\section{Document Control and Versions}
+This document describes the planned software architecture and user experience. The version entries below represent \emph{design milestones}, not claims that software was built or validated. Update actual revision dates and approvals as the project progresses.
+\begin{longtable}{p{0.14\linewidth}p{0.16\linewidth}p{0.19\linewidth}p{0.42\linewidth}}
+\toprule Version & Snapshot & Phase & Planned changes\\\midrule
+1.0 & 1 & Months 1--2 & Initial scope, actors, user interface, components, and initial data model.\\
+1.1 & 2 & Month 3 & Specify photo uploads, measurements, GPS location entry, and map display.\\
+1.2 & 3 & Months 4--5 & Specify hazard classification, search/filtering, and reporting.\\
+1.3 & 4 & Month 6 & Review security, limitations, test findings, and future work; finalize documentation.\\\bottomrule
+\end{longtable}
+\section{Introduction}
+\subsection{Purpose}
+The LA City Sidewalk Assessment System is proposed to help the City of Los Angeles document sidewalk conditions, identify potential pedestrian safety and accessibility hazards, and prioritize areas for further inspection or maintenance. The design organizes photos, GPS coordinates, sidewalk measurements, and inspection observations into searchable records.
+\subsection{Intended Audience}
+Intended users include sidewalk inspectors, public works employees, city administrators, and authorized maintenance personnel. This document is also intended for software designers, reviewers, and the CS3338 project team.
+\subsection{Scope and Assumptions}
+This course project focuses on planning, architecture, documentation, and testing procedures; it does not promise a deployed working application. A browser-based interface, application service, database, and protected image storage are \emph{proposed architectural components}. The design follows the team dependencies and final SRS v1.3; production hosting and exact package versions remain open.
+\section{System Architecture}
+\subsection{High-Level Overview}
+The proposed system follows a layered architecture. An authorized city worker uses a web interface to create or review sidewalk assessments. The application backend validates requests and applies access rules, then stores structured records in a PostgreSQL database, including photographs. A map view uses saved coordinates; search and reports retrieve permitted assessment data.
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.95\linewidth,height=0.53\textheight,keepaspectratio]{../Diagrams/workflow_diagram.pdf}
+\caption{Proposed system workflow and data access (not an implementation diagram).}\label{fig:workflow}
+\end{figure}
+\subsection{Major Components}
+\begin{itemize}
+\item \textbf{Frontend:} React, React DOM and Vite on port 5173; Leaflet and React Leaflet display valid GPS pins.
+\item \textbf{Backend:} Node.js 22 and Express on port 3000; JWT and bcrypt support authentication, cors controls development origins, multer validates photo uploads, and csv-stringify exports reports.
+\item \textbf{Database:} PostgreSQL 16 Alpine on internal port 5432, accessed by the API using pg. Photos use BYTEA as proposed in the Design Specification. No direct browser access is allowed.
+\item \textbf{Docker Compose:} Separate frontend, backend and database services; the persistent \texttt{sidewalk\_data} volume preserves records. A database health check precedes backend startup.
+\end{itemize}
+\subsection{Proposed Data Model}
+Users store IDs, login names, password hashes and permissions. Assessments store an ID, creator ID, creation time, location, coordinates, notes, condition, review status, hazard classification, review reason and last reviewer ID. Measurements link to assessments and distinguish running slope and cross slope, numeric values and units. Photographs link to assessments and store media type and binary content. Missing, invalid and measured zero values remain distinct. Each new visit creates a separate assessment.
+\subsection{Data Flow and API}
+\begin{enumerate}
+\item Staff sign in through POST /login. The API verifies credentials and issues a signed token; protected requests check permissions.
+\item Inspectors submit GPS, at least one photograph, separate running and cross slopes, and notes via POST /assessments. The API checks photo and measurement formats and saves related data in a transaction.
+\item Missing or invalid GPS is flagged; the record stays in the list without a map pin. Missing slopes produce Needs review status. Incomplete records are not marked complete.
+\item GET /assessments returns filtered records; GET /assessments/:id retrieves details and authorized evidence. PATCH /assessments/:id allows staff to review original data, update status and classification, and record the last reviewer.
+\item GET /reports.csv uses the same reviewed data and filters as the dashboard, preserving missing values and Needs review records. Staff, not the software, decide legal compliance and repair funding.
+\end{enumerate}
+\subsection{Requirements Alignment}
+The final SRS v1.3 governs missing GPS and slope handling. The Design Specification describes correcting invalid coordinates before saving and a generic measurement entry; these should be reconciled with the final SRS by the team. Proposed hazard levels are Low, Medium and High, with new records unclassified until review. These are not official city safety standards.
+\subsection{Safety, Security, and Limitations}
+The design calls for authenticated access, role-based authorization, validation of uploads and coordinates, encrypted transport, secure storage, and audit logging for sensitive changes. Deployment configuration, retention periods, and actual controls have not been established. Hazard labels are decision-support observations, not guaranteed safety determinations. A city employee should review findings before maintenance decisions.
+\section{User Interface}
+\subsection{Proposed Screens}
+\begin{itemize}
+\item \textbf{Sign-in:} Authenticated access for authorized personnel.
+\item \textbf{Dashboard:} Overview of sidewalk inspections and navigation to other screens.
+\item \textbf{New Assessment:} Form for GPS coordinates, photographs, separate running and cross slopes, and notes.
+\item \textbf{Map and Search:} Map markers plus search and filtering by location, status, condition, or hazard classification.
+\item \textbf{Assessment Detail:} Shows the saved record, photographs, and relevant measurements.
+\item \textbf{Review:} Authorized reviewers inspect original evidence, update status and classification, and record the last reviewer. Main screens support keyboard navigation.
+\item \textbf{Reports:} Lets authorized users select criteria and download a CSV report preserving missing values and Needs review records.
+\end{itemize}
+\subsection{Typical User Journey}
+An inspector logs in, selects \emph{Add Assessment}, enters sidewalk details, uploads photographs, and saves. A public works reviewer opens the dashboard, filters for relevant locations or hazards, inspects map-linked records, and generates a report for follow-up. These steps match the proposed usage described in the team's User Manual.
+\section{Snapshot Alignment and Future Work}
+\begin{itemize}
+\item \textbf{Snapshot 1 (months 1--2):} Architecture, requirements, user interface concept, and initial data model.
+\item \textbf{Snapshot 2 (month 3):} Photo/measurement collection and GPS mapping design, plus test cases.
+\item \textbf{Snapshot 3 (months 4--5):} Hazard classifications, search/filtering, reporting, and expanded tests.
+\item \textbf{Snapshot 4 (month 6):} Final design review, limitations, quality assurance documents, and presentation.
+\end{itemize}
+Possible future work includes automated image recognition, real-time monitoring, public reporting, and integration with official city maintenance systems. These features are \emph{not} assumed to be available in the baseline system.
+\section{Glossary}
+\begin{description}[style=nextline]
+\item[SDD] Software Design Document.
+\item[SRS] Software Requirements Specification.
+\item[GPS] Global Positioning System; used for location coordinates.
+\item[UI] User Interface.
+\item[API] Application Programming Interface; proposed communication boundary between UI and backend.
+\item[JWT] JSON Web Token.
+\item[CSV] Comma-separated values.
+\item[Running slope] Slope along the direction of travel.
+\item[Cross slope] Slope across the sidewalk.
+\item[Database] Structured repository for assessment information.
+\item[Snapshot] A planned project checkpoint for documentation, design, and testing.
+\end{description}
+\section{References}
+\begin{itemize}
+\item Project README: \url{https://github.com/nodacats/LA-City-Sidewalk-Assessment/blob/main/README.md}
+\item Team User Manual: \url{https://github.com/nodacats/LA-City-Sidewalk-Assessment/blob/main/Documentation/User_Manual.tex}
+\item Team Snapshot Objectives: \url{https://github.com/nodacats/LA-City-Sidewalk-Assessment/blob/main/Documentation/Snapshot_Objectives.tex}
+\item Team Dependencies.tex and Design Specification (Documentation folder in the project repository).
+\item Ash Gilbert, Software Requirements Specification v1.3, Fall 2026.
+\item CS3338 Final Project instructions and presentation rubric (course handouts).
+\end{itemize}
+\end{document}
