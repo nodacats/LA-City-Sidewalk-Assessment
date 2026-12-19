@@ -107,7 +107,7 @@ planning, documentation, architecture, and testing.
 ## Project Links
 
 - Jira: [Sprint](https://cs338-group-6.atlassian.net/jira/people/712020:6e370a80-9c39-4f82-b273-4a9e8fa632aa/boards/72/backlog?atlOrigin=eyJpIjoiNTM2OTVlYzMwYzkyNDk1MWFhMTA4ZWYxNTkxYTUwMjEiLCJwIjoiaiJ9)
-- Presentation: To be added
+- Presentation: [Video Link](https://youtu.be/gMzg8ed7nOs?si=U6CiQcO6D9j0p1Ea)
 
 ## Future Work
 
