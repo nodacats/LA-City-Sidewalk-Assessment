@@ -1,0 +1,183 @@
+
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{TestRail Quality Assurance Documentation}\\
+LA City Sidewalk Assessment System}
+\author{Member 5 -- Quality Assurance}
+\date{Fall 2026}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+This document describes the quality assurance planning
+and test management activities completed for the LA City
+Sidewalk Assessment System, a CS3338 Fall 2026 final
+project.
+
+The purpose of the proposed system is to assist the City
+of Los Angeles in identifying damaged sidewalks,
+accessibility issues, and potential safety hazards.
+
+The QA contribution focuses on organizing test scenarios,
+test cases, test runs, and test reports using TestRail.
+
+\section{Testing Objectives}
+
+The main objectives of the QA activities are:
+
+\begin{itemize}
+    \item Organize test cases according to system functionality.
+    \item Document expected system behavior.
+    \item Identify missing or incomplete assessment information.
+    \item Plan validation of GPS and sidewalk measurements.
+    \item Review hazard classification and photograph authorization.
+    \item Document search, filtering, and reporting scenarios.
+    \item Provide test management evidence through TestRail.
+\end{itemize}
+
+\section{TestRail Project Configuration}
+
+A TestRail project named
+\textit{LA City Sidewalk Assessment} was created.
+
+The project announcement describes its purpose as
+organizing proposed test scenarios, test cases, test runs,
+and test reports for the sidewalk assessment system.
+
+The project was configured to support manual test case
+management and reporting.
+
+\section{Test Case Organization}
+
+A total of 18 test cases were organized into six sections.
+
+\begin{longtable}{p{10cm}r}
+\toprule
+\textbf{Test Section} & \textbf{Cases}\\
+\midrule
+Assessment Data Management & 3\\
+GPS and Location Validation & 3\\
+Hazard Classification & 3\\
+Photograph Authorization & 2\\
+Search, Filtering and Reporting & 4\\
+Requirements and Data Validation & 3\\
+\midrule
+\textbf{Total} & \textbf{18}\\
+\bottomrule
+\end{longtable}
+
+The test cases cover assessment creation, required
+information, measurements, GPS validation, hazard
+classification, photograph authorization, search,
+filtering, reporting, and documentation consistency.
+
+The complete test case identifiers, titles, preconditions,
+steps, and expected results are maintained in the
+accompanying CSV export from TestRail.
+
+\section{Test Case Attributes}
+
+The test cases were organized using the following
+attributes where applicable:
+
+\begin{itemize}
+    \item Test Case ID
+    \item Test Case Title
+    \item Preconditions
+    \item Test Steps
+    \item Expected Results
+    \item Test Type
+    \item Priority
+    \item Automation Status
+    \item References
+\end{itemize}
+
+The test cases are documented as proposed manual
+functional test scenarios.
+
+\section{Test Run Configuration}
+
+The following baseline test run was created:
+
+\begin{itemize}
+    \item \textbf{Name:} Baseline Functional Testing -- Snapshot 1
+    \item \textbf{Project:} LA City Sidewalk Assessment
+    \item \textbf{Test Cases:} 18
+    \item \textbf{Execution Status:} Untested
+\end{itemize}
+
+The test run organizes the proposed test cases for
+future execution and provides a baseline for QA reporting.
+
+\section{TestRail Reports}
+
+Four reports were generated within TestRail.
+
+\begin{enumerate}
+    \item \textbf{Project Summary:}
+    Provides an overview of project testing statistics,
+    test runs, and activity.
+
+    \item \textbf{Test Run Summary:}
+    Summarizes the baseline functional testing run.
+
+    \item \textbf{Test Case Activity Summary:}
+    Summarizes the creation and modification activity
+    of test cases.
+
+    \item \textbf{Test Execution Comparison:}
+    Provides a comparison of test execution results.
+\end{enumerate}
+
+\section{Testing Results and Limitations}
+
+The TestRail Project Summary reported 18 untested cases
+and zero passed, failed, blocked, or skipped cases.
+
+This is consistent with the project's scope. The team
+is demonstrating software engineering tools and
+documentation rather than delivering a functioning
+application.
+
+Consequently, the documented test cases represent
+planned validation scenarios. No successful application
+execution or functional validation is claimed.
+
+\section{Project Deliverables}
+
+The QA contribution includes:
+
+\begin{itemize}
+    \item TestRail project configuration.
+    \item Six organized test case sections.
+    \item Eighteen documented test cases.
+    \item One baseline functional test run.
+    \item Four generated TestRail reports.
+    \item CSV export of the test case information.
+    \item Supporting screenshots and documentation.
+\end{itemize}
+
+\section{Conclusion}
+
+The TestRail configuration establishes a structured
+quality assurance plan for the LA City Sidewalk
+Assessment System.
+
+The documented test cases and reports demonstrate
+the use of test management practices to organize,
+review, and communicate software testing activities.
+
+\end{document}
