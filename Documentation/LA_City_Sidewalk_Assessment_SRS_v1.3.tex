@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage{tabularx}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\ifdefined\pdfmapfile
+\pdfmapfile{+cm.map}
+\pdfmapfile{+ps2pk35.map}
+\fi
+
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{1.5in}
+{\Large LA City Sidewalk Assessment\par}
+\vspace{8pt}
+{\large Software Requirements Specification\par}
+\vspace{20pt}
+CS 3338, Group 6\\
+Ash Gilbert\\
+Fall 2026\\
+Version 1.3
+\end{titlepage}
+
+\tableofcontents
+
+\section{Versions}
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\textbf{Version} & \textbf{Snapshot} & \textbf{Changes}\\
+0.1 & 1 & Set the scope, picked the basic tools, and listed who the system is for.\\
+0.2 & 2 & Added inspection fields, photos, GPS, and the map.\\
+0.3 & 3 & Added staff review, search, and reports.\\
+1.0--1.3 & 4 & Connected requirements to planned tests and Jira tickets, noted open decisions.\\
+\end{tabularx}
+
+\section{Introduction}
+The idea is to give LA city staff one place to record sidewalk inspections and look them up later. Inspectors enter the location, photos, slopes, and notes. Reviewers check that information before using it to classify a sidewalk or put it in a report.
+
+
+\section{External interface requirements}
+\subsection*{User interface}
+Staff sign in through a browser. The inspection form has separate fields for running slope and cross slope, plus space for photos, GPS coordinates, and notes. Staff can look up records in a list, open a record from the map if it has a pin, and use a review screen to check the measurements and classification. 
+
+\subsection*{Software interfaces}
+The browser sends requests to the API, which reads and saves inspection records in PostgreSQL. The Docker Compose draft has separate frontend, API, and database services. A camera, GPS receiver, and slope-measuring equipment can provide the inputs.
+
+\section{System requirements}
+\begin{description}
+\item[AUTH-01, AUTH-02, SEC-01] Staff must sign in to see private records. Only authorized staff can open any photos even with a link.
+\item[INS-01 to INS-03] Inspectors can save an inspection with GPS, at least one photo, two separate slope values, and notes. The record keeps the time it was created and the staff account that created it.
+\item[INS-04, MAP-01] Missing or invalid GPS gets flagged. The record stays in the list but gets no map pin. A valid pin opens the matching inspection.
+\item[INS-05, DATA-01, DATA-02] If either slope is missing, mark the record Needs review. Check photo and measurement formats before marking a record complete. Keep missing, invalid, and measured zero values separate.
+\item[REV-01 to REV-03, AUD-01] Reviewers can see the original data, update the status and classification, and leave a record of who last reviewed it.
+\item[SRCH-01, RPT-01 to RPT-03] Staff can filter by location, status, and classification. Reports use the same reviewed data as the detail screen and don't turn missing values into zeros or drop Needs review.
+\item[SEC-02, USE-01, USE-02] Use encrypted connections for a deployed system. Main screens should work with a keyboard.
+\end{description}
+
+\section{Legal and ethical considerations}
+Photos can catch people, cars, or addresses that aren't part of the inspection. Staff should only collect what's needed and keep photos private. 
+
+Staff should also review uncertain records. The app doesn't decide whether a sidewalk meets legal standards or which repairs get funded. City staff make those decisions. 
+
+\section{TestRail cases}
+\begin{itemize}
+\item C46--C48: Create an assessment, flag incomplete information, and store measurements.
+\item C49--C51: Check GPS coordinates, missing GPS, and displayed location (LCSA-8).
+\item C52--C54: Check hazard classifications, consistency, and missing classifications.
+\item C55--C56: Check authorized photo submission and unauthorized photo handling (LCSA-10).
+\item C57--C60: Check search, filters, report generation, and report classification consistency (C60 relates to LCSA-11).
+\item C61--C63: Check missing slopes (C61 relates to LCSA-9), data completeness, and consistency between requirements and test documentation.
+\end{itemize}
+
+\section{Glossary}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+API & Application programming interface; connects the browser to the backend.\\
+GPS & Global Positioning System; provides coordinates.\\
+SDD & Software Design Document.\\
+SRS & Software Requirements Specification.\\
+Running slope & Slope along the direction you walk.\\
+Cross slope & Slope across the sidewalk.\\
+\end{tabularx}
+
+\section*{References}
+CS 3338 final project handout; \href{https://github.com/nodacats/LA-City-Sidewalk-Assessment}{team repository and Docker Compose draft}; LCSA Jira backlog.
+
+\end{document}
